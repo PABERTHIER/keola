@@ -146,6 +146,7 @@ Nuxt 4 SSR, Vue 3 Composition API, TypeScript **6**, Yarn 4, and scoped SCSS.
 The shared `Image` component renders native images, `@nuxtjs/i18n` serves three locales and generates canonical/alternate links through `app/app.vue`, and `@nuxtjs/seo` provides the sitemap and structured site metadata.
 Nuxt SEO v6's bundled AI Ready and Skew Protection modules are disabled in `nuxt.config.ts`; social previews use static WebP images.
 Fonts are bundled locally: Kaushan Script for Keola's signature, Zen Maru Gothic for headings/Japanese and Plus Jakarta Sans for compact UI copy.
+Their copyright and license notices are retained for [Kaushan Script](public/licenses/kaushan-script.txt), [Zen Maru Gothic](public/licenses/zen-maru-gothic.txt) and [Plus Jakarta Sans](public/licenses/plus-jakarta-sans.txt).
 Orange `#FF7B00` is the confirmed brand accent; warm paper and plum carry the visual direction, with lilac kept to small spirit accents.
 
 Read [AGENTS.md](AGENTS.md) for code conventions, the component and page workflow, and the map of Keola skills and Copilot instructions.
