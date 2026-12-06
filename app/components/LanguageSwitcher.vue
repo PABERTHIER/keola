@@ -201,6 +201,7 @@ function changeLocale(code: string) {
 
   &:has(> .language-switcher__trigger:focus-visible) {
     outline: $focus-width solid $orange;
+    outline-style: var(--focus-outline-style, solid);
     outline-offset: $focus-offset;
   }
 

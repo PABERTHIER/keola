@@ -189,7 +189,10 @@ function handlePointerOut(event: PointerEvent) {
 function handleFocusIn(event: FocusEvent) {
   const target = tooltipTarget(event)
 
-  if (!target?.matches(':focus-visible')) {
+  if (
+    document.documentElement.hasAttribute('data-pointer-input') ||
+    !target?.matches(':focus-visible')
+  ) {
     return
   }
 
