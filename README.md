@@ -176,6 +176,8 @@ After deployment, confirm image requests such as `/images/logo.webp` return HTTP
 Social logos live in `app/assets/svg/` and use the `keo-icon:` collection configured in `nuxt.config.ts`.
 Custom collections are explicitly included in the client bundle, so dynamic names from `app/data/site.ts` need no runtime icon request.
 Interface icons continue to use `lucide:`.
+Their names are explicitly bundled through `icon.clientBundle.icons` in `nuxt.config.ts`.
+Keep that list synchronized when adding or removing icons, including conditional menu, theme, carousel and error-page icons.
 These SVGs are build inputs, not public URLs.
 
 ```vue
