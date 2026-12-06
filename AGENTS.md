@@ -71,7 +71,6 @@ These are the direct entries in `package.json`; consult that file for versions.
 | `@nuxt/eslint`, `eslint`, `eslint-plugin-prettier`, `eslint-config-prettier`, `prettier`     | Nuxt-aware linting and formatting                      |
 | `typescript`, `vue-tsc`, `@types/node`                                                       | Type checking for Nuxt, Vue and Node configuration     |
 | `sass`                                                                                       | Compile global and scoped SCSS                         |
-| `@nuxt/types`                                                                                | Explicitly listed in `tsconfig.json` type libraries    |
 | `rolldown`                                                                                   | Required peer dependency of Nuxt's build toolchain     |
 
 ## Architecture
