@@ -199,7 +199,8 @@ onMounted(() => {
     }
 
     &--intro {
-      animation: gallery-intro 0.5s ease-out both;
+      // Release the entrance transform after it ends so lazy images paint normally
+      animation: gallery-intro 0.5s ease-out backwards;
     }
 
     &--loaded &__button:focus-visible &__image {
