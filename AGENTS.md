@@ -73,6 +73,9 @@ These are the direct entries in `package.json`; consult that file for versions.
 | `sass`                                                                                       | Compile global and scoped SCSS                         |
 | `rolldown`                                                                                   | Required peer dependency of Nuxt's build toolchain     |
 
+Interface icons are bundled explicitly through `icon.clientBundle.icons` in `nuxt.config.ts`.
+Keep that list synchronized with authored `<Icon>` names, including conditional values and error-page icons; retain custom SVG collection inclusion separately.
+
 ## Architecture
 
 | Concern                         | Owner                                                                                        | Convention                                                                               |
