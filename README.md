@@ -108,7 +108,6 @@ The table covers direct `package.json` entries without tying this guide to their
 | `@nuxt/eslint`, `eslint`, `eslint-plugin-prettier`, `eslint-config-prettier`, `prettier`     | Lint and formatting tools                          |
 | `typescript`, `vue-tsc`, `@types/node`                                                       | Nuxt, Vue and Node type checking                   |
 | `sass`                                                                                       | SCSS compilation                                   |
-| `@nuxt/types`                                                                                | Explicit `tsconfig.json` type entry                |
 | `rolldown`                                                                                   | Required peer dependency of Nuxt's build toolchain |
 
 ## Project Map
