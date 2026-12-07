@@ -26,6 +26,10 @@ Page SEO uses `seo.<page>.title` and `seo.<page>.description`;
 key identities such as `gallery` and `media` differ from route segments `/gallery` and `/media-kit`.
 The page registry in `app/data/seo.ts` also references translated social-image descriptions; verify these dynamic keys in all locales when changing artwork.
 Keep the full site name `Keola Kumaneko` in SEO titles.
+Keep visible navigation labels separate from search copy.
+`seo.home.description` also supplies localized WebSite copy; it does not add a second page description meta tag.
+Optional `pageSeo.keywordKeys` reference existing translated page subjects; the helper translates and deduplicates them reactively into Schema.org keywords.
+Verify these dynamic keys in every locale without adding meta-keyword lists.
 
 ## Changing Messages
 

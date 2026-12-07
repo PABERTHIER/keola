@@ -27,6 +27,22 @@ export const externalLinks = {
   vtafrReplay2025: 'https://www.youtube.com/watch?v=C1N1U8a6eFY',
 } as const
 
+export const personIdentity = {
+  name: siteName,
+  jobTitle: 'VTuber',
+  worksFor: 'Keola',
+  logo: '/images/logo.webp', // TODO: Need a svg logo
+  image: '/images/models/Keola_v3_portrait.webp',
+  sameAs: [
+    externalLinks.twitch,
+    externalLinks.youtube,
+    externalLinks.bluesky,
+    externalLinks.instagram,
+    externalLinks.tiktok,
+    externalLinks.x,
+  ],
+}
+
 export const socialLinks = [
   {
     name: 'Twitch',
