@@ -15,8 +15,8 @@ It intentionally focuses on:
 - content hierarchy
 - AI-agent implementation rules
 
-The design documents describe the identity and experience.
-Technical skills apply those requirements to the Nuxt, Vue, TypeScript and FR/EN/JA implementation in this repository.
+Reference documents contain brand evidence, conventions and maintenance context.
+Skills provide focused workflows for design, content and the Nuxt, Vue, TypeScript and FR/EN/JA implementation.
 Read the skill relevant to the task; the catalogs do not require loading every skill for every change.
 
 ## Evidence level
@@ -30,12 +30,13 @@ Three kinds of decisions are used throughout the documentation:
 These references informed the current Nuxt site.
 Treat proposals as design guidance and verify implemented details in the source before changing them.
 
-## Design References
+## Reference Documentation
 
 | Reference                                      | Use for                                                   |
 | ---------------------------------------------- | --------------------------------------------------------- |
 | [Brand context](docs/brand-context.md)         | Personality, audience, themes and brand vocabulary        |
 | [Design system](docs/design-system.md)         | Visual system and proposed tokens                         |
+| [SCSS conventions](docs/scss-conventions.md)   | BEM naming, selectors and incremental style cleanup       |
 | [UX principles](docs/ux-principles.md)         | Layout, accessibility and interaction                     |
 | [Accessibility](docs/accessibility.md)         | Accessibility ownership, audit and release checks         |
 | [Content direction](docs/content-direction.md) | Tone, content hierarchy and editorial guidance            |
