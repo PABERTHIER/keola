@@ -1,4 +1,5 @@
 import { galleryFanartNumbers, homeGalleryFanartNumbers } from './site'
+import type { PageName, PageSeoDefinition } from '../types/seo'
 
 // Shared by Nuxt Robots (HTTP/SSR), content pages and error recovery (client)
 export const robotsContent = {
@@ -9,12 +10,18 @@ export const robotsContent = {
 
 // Keep each selected artwork with its existing translated description
 // Sitemap images describe content available on the page, including its viewer
-export const pageSeo = {
+export const pageSeo: Record<PageName, PageSeoDefinition> = {
   home: {
     path: '/',
     type: 'WebPage',
     image: '/images/og-images/og-image.webp',
     imageAlt: 'components.home_hero.alts.4',
+    keywordKeys: [
+      'keola.eyebrow',
+      'social.live',
+      'social.videos',
+      'social.community',
+    ],
     images: [
       ...Array.from(
         { length: 11 },
@@ -33,6 +40,12 @@ export const pageSeo = {
     type: 'AboutPage',
     image: '/images/og-images/og-image-keola.webp',
     imageAlt: 'keola.portrait_alt',
+    keywordKeys: [
+      'keola.eyebrow',
+      'keola.nav.lore',
+      'keola.nav.beginnings',
+      'keola.nav.models',
+    ],
     images: [
       '/images/models/Keola_v3_portrait.webp',
       '/images/keola/Keola_left_side_inclined_v2.webp',
@@ -55,6 +68,11 @@ export const pageSeo = {
     type: 'CollectionPage',
     image: '/images/og-images/og-image-gallery.webp',
     imageAlt: 'gallery.image_descriptions.95',
+    keywordKeys: [
+      'site.gallery',
+      'components.home_hero.slideshow',
+      'components.home_gallery.eyebrow',
+    ],
     images: galleryFanartNumbers.map(
       number => `/images/fanarts/fanart-${number}.webp`
     ),
@@ -64,6 +82,13 @@ export const pageSeo = {
     type: 'WebPage',
     image: '/images/og-images/og-image-credits.webp',
     imageAlt: 'keola.more.credits_art_alt',
+    keywordKeys: [
+      'site.credits',
+      'credits.roles.model',
+      'credits.roles.animation',
+      'credits.roles.emotes',
+      'credits.roles.channel_graphics',
+    ],
     images: ['/images/emotes/keolaRun.gif'],
   },
   archives: {
@@ -71,6 +96,12 @@ export const pageSeo = {
     type: 'CollectionPage',
     image: '/images/og-images/og-image-archives.webp',
     imageAlt: 'keola.models.sheet2025_alt',
+    keywordKeys: [
+      'site.archives',
+      'archives.redpandathon',
+      'archives.redebut_2023',
+      'archives.redebut_2024',
+    ],
     images: [
       '/images/redpanda/RedPandathon_2024_goals.webp',
       '/images/redpanda/RedPandathon_2024_impossible_goals.webp',
@@ -86,6 +117,7 @@ export const pageSeo = {
     type: 'ContactPage',
     image: '/images/og-images/og-image-mediakit.webp',
     imageAlt: 'media.preview_alt',
+    keywordKeys: ['site.media', 'media.eyebrow'],
     images: [
       '/images/misc/Mediakit.webp',
       '/images/keola/Keola_pirate_blep.webp',
@@ -97,12 +129,11 @@ export const pageSeo = {
     type: 'WebPage',
     image: '/images/og-images/og-image-vtafr-2026.webp',
     imageAlt: 'vtafr_2026.about_art_alt',
+    keywordKeys: ['vtafr_2026.title', 'vtafr_2026.eyebrow'],
     images: [
       '/images/keola/Keola_surprised.webp',
       '/images/emotes/keolaQueen.png',
       '/images/emotes/keolaLurk.png',
     ],
   },
-} as const
-
-export type PageName = keyof typeof pageSeo
+}

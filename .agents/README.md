@@ -32,13 +32,14 @@ Treat proposals as design guidance and verify implemented details in the source 
 
 ## Design References
 
-| Reference                                      | Use for                                            |
-| ---------------------------------------------- | -------------------------------------------------- |
-| [Brand context](docs/brand-context.md)         | Personality, audience, themes and brand vocabulary |
-| [Design system](docs/design-system.md)         | Visual system and proposed tokens                  |
-| [UX principles](docs/ux-principles.md)         | Layout, accessibility and interaction              |
-| [Accessibility](docs/accessibility.md)         | Accessibility ownership, audit and release checks  |
-| [Content direction](docs/content-direction.md) | Tone, content hierarchy and editorial guidance     |
+| Reference                                      | Use for                                                   |
+| ---------------------------------------------- | --------------------------------------------------------- |
+| [Brand context](docs/brand-context.md)         | Personality, audience, themes and brand vocabulary        |
+| [Design system](docs/design-system.md)         | Visual system and proposed tokens                         |
+| [UX principles](docs/ux-principles.md)         | Layout, accessibility and interaction                     |
+| [Accessibility](docs/accessibility.md)         | Accessibility ownership, audit and release checks         |
+| [Content direction](docs/content-direction.md) | Tone, content hierarchy and editorial guidance            |
+| [SEO maintenance](docs/SEO.md)                 | Metadata ownership, origins, indexing and image discovery |
 
 ## Skills
 

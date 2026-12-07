@@ -81,8 +81,11 @@ const galleryPath = computed(() => localePath('/gallery'))
 const imagePath = '/images/keola/Keola_magnifying_glass.webp'
 const [imageWidth, imageHeight] = imageDimensions[imagePath]!
 
-// Error pages preserve their HTTP status and must never become search results
-useResponseHeader('X-Robots-Tag').value = robotsContent.blocked
+if (import.meta.server) {
+  // Error pages preserve their HTTP status and must never become search results
+  useResponseHeader('X-Robots-Tag').value = robotsContent.blocked
+}
+
 useSeoMeta({
   robots: robotsContent.blocked,
   description,
@@ -94,9 +97,10 @@ useSeoMeta({
   ogLocale: () => localeProperties.value.language?.replace('-', '_'),
   ogImage: () => new URL(imagePath, site.url).href,
   ogImageAlt: () => t('error.image_alt'),
+  ogImageType: 'image/webp',
   ogImageWidth: imageWidth,
   ogImageHeight: imageHeight,
-  ogImageType: 'image/webp',
+  twitterCard: 'summary_large_image',
 })
 useHead(() => ({
   title: title.value,

@@ -84,6 +84,7 @@ Keep that list synchronized with authored `<Icon>` names, including conditional 
 | Shared UI                       | `app/components/`, `app/layouts/default.vue`                                                 | Header, footer, tooltip, page patterns and lightbox                                      |
 | Verified links and credits      | `app/data/site.ts`                                                                           | Shared URLs, social links, fanart order and credits                                      |
 | Page metadata                   | `app/composables/usePageSeo.ts`                                                              | Translated titles, descriptions and OG metadata                                          |
+| SEO registry and contracts      | `app/data/seo.ts`, `app/types/seo.ts`                                                        | Page identities, schema types, topic keys, previews, sitemap artwork and robots policies |
 | Styling                         | `app/styles/variables.scss`, `default.scss`, `keyframes.scss`, `shared.scss`, `cursors.scss` | Tokens, base rules, shared keyframes, shared classes and cursors; keep page rules scoped |
 | Browser-only integrations       | `app/plugins/smooth-scroll.client.ts`                                                        | Lenis scrolling; keep DOM code out of SSR                                                |
 | Navigation focus                | `app/plugins/navigation-focus.client.ts`                                                     | Focus the destination after client-side page and anchor navigation                       |
@@ -139,7 +140,8 @@ When adding or substantially changing a page:
 2. Render one `<main id="main-content">` and one H1.
    The default layout owns the skip link, header and footer; do not duplicate them in pages.
 3. Add page copy and `seo.<page>.title` / `seo.<page>.description` in all three locales.
-   For a new page identity, add its route, schema type, social image/alt key and sitemap artwork to `app/data/seo.ts`; `PageName` is derived from that registry.
+   For a new page identity, add `PageName` in `app/types/seo.ts`, then register its route, schema type, social image/alt key and sitemap artwork in the explicitly typed `app/data/seo.ts` record.
+   Reuse relevant translated labels as optional `keywordKeys`; the helper emits localized, deduplicated Schema.org topics without a meta-keyword list.
    Call `useHead(usePageSeo('pageName'))` from the page and keep image dimensions in `app/data/imageDimensions.ts` accurate.
 4. Use `NuxtLink` with `useLocalePath()` for internal destinations, including home-page anchors.
    Preserve the current route when switching language with `useSwitchLocalePath()`.
@@ -333,6 +335,8 @@ Production and local production builds use the production origin and allow index
 Inspect resolved metadata, robots and sitemaps in each environment.
 Use `/robots.txt?mockProductionEnv` to inspect production-style rules locally; blocked development output does not mean production policies were removed.
 Check Unhead metadata warnings as well as hydration and translation errors in the development browser console.
+For route or image-delivery changes, use `yarn generate` as an additional static-delivery check and inspect generated localized HTML and actual original-image requests.
+Check JSON-LD topics, localized WebSite descriptions and author/publisher references after hydration and client navigation, along with excluded-page/error recovery and restored robots policies.
 
 Report what changed, checks actually run and any remaining limitations.
 Do not claim browser, locale or build validation that was not performed.

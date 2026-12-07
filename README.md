@@ -162,6 +162,8 @@ Use `/robots.txt?mockProductionEnv` to inspect production-style rules on the loc
 Production `robots.txt` retains `Content-Usage: train-ai=n` and has no AI Ready `Content-Signal` line.
 Unknown URLs have a localized custom error page with noindex metadata and links back to valid pages.
 
+For route or image-delivery changes, use `yarn generate` as an additional static-delivery check and inspect generated pages and actual original-image requests.
+
 Select the Nuxt preset, install with `yarn install --immutable` and build with `yarn build`.
 Leave the Output Directory override disabled; Nuxt/Nitro prepares the Vercel deployment output.
 Use Node.js 24 and the Yarn version pinned in `package.json`.
