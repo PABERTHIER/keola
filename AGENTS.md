@@ -178,6 +178,7 @@ Fonts are self-hosted with Fontsource and swap; do not add a duplicate Google Fo
   Use `data-tooltip` on controls that benefit from supplemental hover and keyboard-focus text; keep the action understandable on touch without the tooltip.
 - Sass tokens are injected by `nuxt.config.ts`; use them without repeating the variables import in every component.
   Prefer the existing color, typography and breakpoint variables.
+- Follow [SCSS conventions](.agents/docs/scss-conventions.md) for BEM naming, grouping, nesting, specificity and incremental cleanup.
 - Follow `.editorconfig`, `.prettierrc` and `eslint.config.mjs`: UTF-8, two-space indentation, LF for new files, single quotes and no semicolons in TypeScript.
   Format only relevant files.
 
@@ -266,27 +267,38 @@ Use warm paper, plum and small lilac spirit accents; green is at most a supporti
 Carrd used Kaushan Script for Keola's name.
 Keep that signature sparingly, Zen Maru Gothic for warm headings/Japanese, and Plus Jakarta Sans for compact body/UI text.
 
-| Reference             | Source                                                                               | Use for                                    |
-| --------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------ |
-| Brand evidence        | [.agents/docs/](.agents/docs/)                                                       | Confirmed facts vs proposed visual choices |
-| Visual direction      | [.agents/skills/keola-design/SKILL.md](.agents/skills/keola-design/SKILL.md)         | Palette, typography, art hierarchy         |
-| Responsive layout     | [.agents/skills/keola-layout/SKILL.md](.agents/skills/keola-layout/SKILL.md)         | Mobile and desktop composition             |
-| UI components         | [.agents/skills/keola-components/SKILL.md](.agents/skills/keola-components/SKILL.md) | Controls, galleries and footer             |
-| Copy and localization | [.agents/skills/keola-content/SKILL.md](.agents/skills/keola-content/SKILL.md)       | French-first voice and translated text     |
-| Visual QA             | [.agents/skills/keola-review/SKILL.md](.agents/skills/keola-review/SKILL.md)         | Brand, accessibility and responsive checks |
-| Accessibility         | [.agents/docs/accessibility.md](.agents/docs/accessibility.md)                       | Accessibility ownership and release audit  |
+## Reference Documentation
 
-## Technical Skills
+Read the relevant guide on demand for detailed conventions, evidence and maintenance context.
+The [.agents index](.agents/README.md) explains evidence levels and lists the shared resources.
 
-Use the matching skill for implementation details;
-the design and content skills above remain responsible for visual direction and editorial voice.
+| Guide                     | File                                                      | Read for                                                  |
+| ------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
+| Brand context             | [brand-context.md](.agents/docs/brand-context.md)         | Identity, audience, themes and brand vocabulary           |
+| Content direction         | [content-direction.md](.agents/docs/content-direction.md) | Voice, content hierarchy and editorial guidance           |
+| Design system             | [design-system.md](.agents/docs/design-system.md)         | Visual direction, style ownership and proposed tokens     |
+| SCSS conventions          | [scss-conventions.md](.agents/docs/scss-conventions.md)   | BEM naming, selectors, tokens and incremental cleanup     |
+| UX principles             | [ux-principles.md](.agents/docs/ux-principles.md)         | Layout, navigation, accessibility and interaction         |
+| Accessibility maintenance | [accessibility.md](.agents/docs/accessibility.md)         | Focus, motion, audit coverage and release checks          |
+| SEO maintenance           | [SEO.md](.agents/docs/SEO.md)                             | Metadata ownership, origins, indexing and image discovery |
 
-| Skill             | Source                                                                                 | Use for                                             |
-| ----------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| i18n              | [.agents/skills/i18n/SKILL.md](.agents/skills/i18n/SKILL.md)                           | Translation parity, reactive copy and locale routes |
-| Nuxt/Vue patterns | [.agents/skills/nuxt-vue-patterns/SKILL.md](.agents/skills/nuxt-vue-patterns/SKILL.md) | Pages, components, SSR and client integrations      |
-| SEO               | [.agents/skills/seo/SKILL.md](.agents/skills/seo/SKILL.md)                             | Localized metadata, social previews and indexing    |
-| Accessibility     | [.agents/skills/accessibility/SKILL.md](.agents/skills/accessibility/SKILL.md)         | Semantics, focus, motion and accessible interaction |
+## Available Skills
+
+Canonical skills live in `.agents/skills/<name>/SKILL.md`.
+Use the skill relevant to the task and read its linked references when needed.
+Design and content skills guide visual direction and editorial voice; technical skills guide implementation.
+
+| Skill                | File                                                           | Use for                                             |
+| -------------------- | -------------------------------------------------------------- | --------------------------------------------------- |
+| Visual direction     | [keola-design](.agents/skills/keola-design/SKILL.md)           | Palette, typography and artwork hierarchy           |
+| Responsive layout    | [keola-layout](.agents/skills/keola-layout/SKILL.md)           | Mobile and desktop composition and navigation       |
+| UI components        | [keola-components](.agents/skills/keola-components/SKILL.md)   | Controls, tooltips, galleries and footer            |
+| Copy and content     | [keola-content](.agents/skills/keola-content/SKILL.md)         | French-first voice and translated copy              |
+| Visual QA            | [keola-review](.agents/skills/keola-review/SKILL.md)           | Brand, mobile usability and accessibility review    |
+| Accessibility        | [accessibility](.agents/skills/accessibility/SKILL.md)         | Semantics, focus, motion and accessible interaction |
+| Internationalization | [i18n](.agents/skills/i18n/SKILL.md)                           | Translation parity, reactive copy and locale routes |
+| Nuxt and Vue         | [nuxt-vue-patterns](.agents/skills/nuxt-vue-patterns/SKILL.md) | Pages, components, SSR and client integrations      |
+| SEO                  | [seo](.agents/skills/seo/SKILL.md)                             | Metadata, social previews and indexing              |
 
 ## Tool Integration And Scoped Instructions
 

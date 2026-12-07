@@ -234,12 +234,6 @@ function changeLocale(code: string) {
     }
   }
 
-  button {
-    cursor:
-      url('/images/cursors/Location.cur') 0 0,
-      pointer;
-  }
-
   &__trigger .iconify {
     position: static;
     width: 14px;

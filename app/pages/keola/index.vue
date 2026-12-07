@@ -55,8 +55,10 @@
 
     <section class="section profile-section" aria-labelledby="profile-title">
       <div class="shell">
-        <span class="eyebrow">{{ t('keola.profile.eyebrow') }}</span>
-        <h2 id="profile-title" class="section-title">
+        <span class="eyebrow profile-section__eyebrow">
+          {{ t('keola.profile.eyebrow') }}
+        </span>
+        <h2 id="profile-title" class="section-title profile-section__title">
           {{ t('keola.profile.title') }}
         </h2>
         <div class="profile-section__topics">
@@ -191,7 +193,9 @@
       aria-labelledby="debut-title">
       <div class="shell debut-section__grid">
         <div>
-          <span class="eyebrow">{{ t('keola.debut.eyebrow') }}</span>
+          <span class="eyebrow debut-section__eyebrow">
+            {{ t('keola.debut.eyebrow') }}
+          </span>
           <h2 id="debut-title" class="section-title">
             {{ t('keola.debut.title') }}
           </h2>
@@ -228,8 +232,10 @@
       class="section models-section"
       aria-labelledby="models-title">
       <div class="shell">
-        <span class="eyebrow">{{ t('keola.models.eyebrow') }}</span>
-        <h2 id="models-title" class="section-title">
+        <span class="eyebrow models-section__eyebrow">
+          {{ t('keola.models.eyebrow') }}
+        </span>
+        <h2 id="models-title" class="section-title models-section__title">
           {{ t('keola.models.title') }}
         </h2>
         <div class="section-lead models-section__lead">
@@ -318,8 +324,10 @@
       class="section more-section"
       aria-labelledby="more-title">
       <div class="shell">
-        <span class="eyebrow">{{ t('keola.more.eyebrow') }}</span>
-        <h2 id="more-title" class="section-title">
+        <span class="eyebrow more-section__eyebrow">
+          {{ t('keola.more.eyebrow') }}
+        </span>
+        <h2 id="more-title" class="section-title more-section__title">
           {{ t('keola.more.title') }}
         </h2>
         <div class="more-section__links">
@@ -1167,19 +1175,19 @@ useHead(usePageSeo('keola'))
   }
 
   .profile-section {
-    > .shell > .eyebrow {
+    &__eyebrow {
       display: flex;
       justify-content: center;
     }
 
-    > .shell > .section-title {
+    &__title {
       text-align: center;
       margin-inline: auto;
     }
   }
 
   .debut-section {
-    &__grid > div > .eyebrow {
+    &__eyebrow {
       display: flex;
       justify-content: center;
     }
@@ -1196,12 +1204,12 @@ useHead(usePageSeo('keola'))
   }
 
   .models-section {
-    > .shell > .eyebrow {
+    &__eyebrow {
       display: flex;
       justify-content: center;
     }
 
-    > .shell > .section-title {
+    &__title {
       text-align: center;
       margin-inline: auto;
     }
@@ -1213,18 +1221,15 @@ useHead(usePageSeo('keola'))
   }
 
   .more-section {
-    > .shell > .eyebrow {
+    &__eyebrow {
       display: flex;
       justify-content: center;
     }
 
-    > .shell > .section-title {
+    &__title {
       text-align: center;
       margin-inline: auto;
     }
-  }
-
-  .more-section {
     &__community {
       justify-content: center;
       text-align: center;
