@@ -108,8 +108,8 @@ Preserve the generated OG locale tags.
 Only add `worksFor` for a verified employer; `VTuber` is the confirmed job title.
 A Person does not have a `logo` property.
 Do not split the public character name into legal given/family names or add demographic fields without a content requirement.
-Use a registry `indexable: false` and matching localized route rules with blocked robots directives and `sitemap: false` for reachable excluded content.
-The playful `/nyuh` routes remain outside the public-page registry with their existing blocked route rules.
+Use a registry `indexable: false` for reachable excluded content; `config/routeRules.ts` generates matching localized robots/sitemap rules automatically.
+The playful `/nyuh` routes remain outside the public-page registry and are excluded in that same configuration file.
 
 ## Error Pages
 

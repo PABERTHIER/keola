@@ -1,6 +1,7 @@
 import { pageSeo, robotsContent } from './app/data/seo'
 import type { PageSeoDefinition } from './app/types/seo'
 import { personIdentity, siteName } from './app/data/site'
+import { routeRules } from './config/routeRules'
 
 // Production sets NUXT_SITE_URL to https://keola.tv; keep the Vercel URL as a fallback
 const prodUrl = (
@@ -21,12 +22,7 @@ const indexable =
   (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production')
 
 export default defineNuxtConfig({
-  routeRules: {
-    // Nuxt discovers page routes for sitemaps; these rules also set HTTP noindex
-    '/fr/nyuh': { robots: robotsContent.blocked, sitemap: false },
-    '/en/nyuh': { robots: robotsContent.blocked, sitemap: false },
-    '/ja/nyuh': { robots: robotsContent.blocked, sitemap: false },
-  },
+  routeRules,
   app: {
     head: {
       link: [

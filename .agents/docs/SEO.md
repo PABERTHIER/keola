@@ -17,6 +17,7 @@ The registry is explicitly typed as `Record<PageName, PageSeoDefinition>`; keep 
 | Canonical links, hreflang, HTML language/direction and OG locales                  | [app.vue](../../app/app.vue), through `useLocaleHead({ seo: true })`            |
 | Localized search titles and descriptions                                           | `seo.<page>.title` and `.description` in [locale messages](../../i18n/locales/) |
 | Origins, indexability, app icons, sitemap and Person identity                      | [nuxt.config.ts](../../nuxt.config.ts)                                          |
+| Localized robots and sitemap route rules                                           | [routeRules.ts](../../config/routeRules.ts)                                     |
 | Standalone localized errors and recovery                                           | [error.vue](../../app/error.vue), `error.*` messages                            |
 | Authored crawler policy                                                            | [public/_robots.txt](../../public/_robots.txt)                                  |
 
@@ -143,12 +144,16 @@ Explicit localized routes remain authoritative even when a different local langu
 
 The module generates `/sitemap_index.xml`, with `/sitemap.xml` redirecting to it,
 and child sitemaps `/__sitemap__/fr-FR.xml`, `/__sitemap__/en-US.xml` and `/__sitemap__/ja-JP.xml`.
-Each locale has seven canonical pages with reciprocal language alternates, including VTAFR 2026.
+Each locale includes indexable canonical pages with reciprocal language alternates.
 Follow the index rather than guessing child filenames.
 Explicit URLs come only from indexable registry entries.
 `excludeAppSources: ['nuxt:pages']` prevents automatic page records from overriding their explicit image lists.
-For reachable excluded content, pair a registry `indexable: false` flag with localized route rules setting blocked robots directives and `sitemap: false`.
-The playful `/fr/nyuh`, `/en/nyuh` and `/ja/nyuh` routes already have blocked route rules and remain outside the public-page registry.
+
+Set `indexable: false` on a page's entry in [app/data/seo.ts](../../app/data/seo.ts) when it should remain accessible by URL but be excluded from search results.
+This applies `noindex, nofollow` metadata and HTTP headers across all locales and removes the page from the sitemaps; localized route rules are generated automatically.
+Keep the page's SEO helper active so the policy also applies during client navigation.
+Comment out or remove the property to restore the environment's default indexing policy, then rebuild and deploy.
+Keep excluded pages crawlable so search engines can read `noindex`; existing search results are removed after recrawling.
 
 Sitemap images come explicitly from `pageSeo.images`, so development and runtime SSR do not depend on a prerender crawler.
 `galleryFanartNumbers` supplies the curated gallery and its sitemap images; `homeGalleryFanartNumbers` supplies the home preview.
@@ -176,8 +181,8 @@ The installed Robots module appends imported groups during module setup. Repeate
 This setup does not run for each production request: a fresh production build does not inherit the running dev server's accumulated groups.
 Do not add duplicate-rule workarounds to the published policy for this development reload behavior; verify the deployed output after module upgrades.
 Production includes `Allow: /`, the three locale allows, the existing content-use policy and one generated sitemap-index URL.
-Healthy production pages also emit `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1` as robots metadata and an HTTP header.
-Development/preview pages and error pages use `noindex, nofollow` instead.
+Indexable production pages also emit `index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1` as robots metadata and an HTTP header.
+Development/preview pages, excluded pages and error pages use `noindex, nofollow` instead.
 The directive strings are shared in `app/data/seo.ts` and passed to the root `robots` module options for HTTP/SSR behavior.
 `usePageSeo` also emits the policy reactively so it is restored after client-side error recovery; head deduplication leaves one robots meta tag.
 
@@ -255,7 +260,7 @@ Run `yarn format:check`, `yarn typecheck`, `yarn lint` and `yarn build`.
 Check changed root config and Markdown explicitly with Prettier as well.
 For route or image-delivery changes, use `yarn generate` as an additional static-delivery check.
 CI installs locked dependencies and runs lint; it does not replace production validation.
-Inspect production SSR HTML on all 21 localized public routes and test browser navigation:
+Inspect production SSR HTML on all localized public routes and test browser navigation:
 
 - One title, description and canonical; correct localized content and full brand.
 - Matching FR/EN/JA alternates, `x-default`, HTML language and OG locales.
@@ -263,10 +268,10 @@ Inspect production SSR HTML on all 21 localized public routes and test browser n
   X/Twitter fields and localized JSON-LD without duplicate page entities.
 - Localized WebSite description/home URL, deduplicated topic keywords and author/publisher references to the existing Person after hydration and client navigation.
 - Images return HTTP 200 with image MIME types and matching declared dimensions.
-- Three child sitemaps, seven URLs each, no redirect/error/playful-page URLs and populated images.
+- Localized child sitemaps include only indexable registry pages with populated images; excluded, redirect and error URLs remain absent.
 - AI Ready endpoints remain absent and production robots retains `Content-Usage: train-ai=n` without `Content-Signal`.
 - Production allows indexing; preview and development return noindex directives.
-- The excluded playful routes retain HTTP/client noindex; returning to public pages or recovering from errors restores the correct robots policy.
+- Excluded routes retain HTTP/client noindex; returning to indexable pages or recovering from errors restores the correct robots policy.
 - Root redirects respect language preferences; unknown URLs return HTTP 404.
 - Error pages have noindex metadata/headers, no canonical/hreflang, valid OG metadata and working recovery links in all locales.
 - Exercise error recovery at 320x568, desktop and short landscape widths, 200% text enlargement, keyboard/touch and reduced motion.
@@ -284,6 +289,8 @@ Report local coverage separately from unavailable deployment, crawler, account a
 
 ## References
 
+- [Google: block indexing with noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+- [Google: temporary removals](https://support.google.com/webmasters/answer/9689846)
 - [Vercel: system environment variables](https://vercel.com/docs/environment-variables/system-environment-variables)
 - [Vercel: environment variable scopes](https://vercel.com/docs/environment-variables/manage-across-environments)
 - [Google: image sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/image-sitemaps)

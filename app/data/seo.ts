@@ -126,6 +126,8 @@ export const pageSeo: Record<PageName, PageSeoDefinition> = {
   },
   vtafr_2026: {
     path: '/vtafr/2026',
+    // Comment out this flag to re-enable indexing
+    indexable: false,
     type: 'WebPage',
     image: '/images/og-images/og-image-vtafr-2026.webp',
     imageAlt: 'vtafr_2026.about_art_alt',
