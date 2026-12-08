@@ -15,7 +15,7 @@ applyTo: 'app/**/*.vue,app/composables/**/*.ts,nuxt.config.ts'
   Add page identities to `app/types/seo.ts` and keep the registry explicitly typed; use existing translated subjects as optional `keywordKeys`.
   Keep canonical/hreflang and OG locale generation in `app/app.vue`; preserve reactive metadata and JSON-LD during navigation.
   The standalone `app/error.vue` preserves status, supplies localized noindex metadata and clears the error before recovery navigation; it is not a sitemap page.
-  Set error response headers only under `import.meta.server`; pair non-indexable registry entries with matching localized robots/sitemap route rules.
+  Set error response headers only under `import.meta.server`; `config/routeRules.ts` generates localized robots/sitemap rules for non-indexable registry entries.
 - Route internal links through `useLocalePath()`.
   Keep external URLs in `app/data/site.ts` when shared across pages, and mark new-tab links with `rel="noopener noreferrer"`.
 - Use the shared `Image` component for artwork with localized alt text.
