@@ -71,8 +71,10 @@ These are the direct entries in `package.json`; consult that file for versions.
 | `@nuxt/eslint`, `eslint`, `eslint-plugin-prettier`, `eslint-config-prettier`, `prettier`     | Nuxt-aware linting and formatting                      |
 | `typescript`, `vue-tsc`, `@types/node`                                                       | Type checking for Nuxt, Vue and Node configuration     |
 | `sass`                                                                                       | Compile global and scoped SCSS                         |
-| `@nuxt/types`                                                                                | Explicitly listed in `tsconfig.json` type libraries    |
 | `rolldown`                                                                                   | Required peer dependency of Nuxt's build toolchain     |
+
+Interface icons are bundled explicitly through `icon.clientBundle.icons` in `nuxt.config.ts`.
+Keep that list synchronized with authored `<Icon>` names, including conditional values and error-page icons; retain custom SVG collection inclusion separately.
 
 ## Architecture
 
@@ -82,6 +84,7 @@ These are the direct entries in `package.json`; consult that file for versions.
 | Shared UI                       | `app/components/`, `app/layouts/default.vue`                                                 | Header, footer, tooltip, page patterns and lightbox                                      |
 | Verified links and credits      | `app/data/site.ts`                                                                           | Shared URLs, social links, fanart order and credits                                      |
 | Page metadata                   | `app/composables/usePageSeo.ts`                                                              | Translated titles, descriptions and OG metadata                                          |
+| SEO registry and contracts      | `app/data/seo.ts`, `app/types/seo.ts`                                                        | Page identities, schema types, topic keys, previews, sitemap artwork and robots policies |
 | Styling                         | `app/styles/variables.scss`, `default.scss`, `keyframes.scss`, `shared.scss`, `cursors.scss` | Tokens, base rules, shared keyframes, shared classes and cursors; keep page rules scoped |
 | Browser-only integrations       | `app/plugins/smooth-scroll.client.ts`                                                        | Lenis scrolling; keep DOM code out of SSR                                                |
 | Navigation focus                | `app/plugins/navigation-focus.client.ts`                                                     | Focus the destination after client-side page and anchor navigation                       |
@@ -137,7 +140,8 @@ When adding or substantially changing a page:
 2. Render one `<main id="main-content">` and one H1.
    The default layout owns the skip link, header and footer; do not duplicate them in pages.
 3. Add page copy and `seo.<page>.title` / `seo.<page>.description` in all three locales.
-   For a new page identity, add its route, schema type, social image/alt key and sitemap artwork to `app/data/seo.ts`; `PageName` is derived from that registry.
+   For a new page identity, add `PageName` in `app/types/seo.ts`, then register its route, schema type, social image/alt key and sitemap artwork in the explicitly typed `app/data/seo.ts` record.
+   Reuse relevant translated labels as optional `keywordKeys`; the helper emits localized, deduplicated Schema.org topics without a meta-keyword list.
    Call `useHead(usePageSeo('pageName'))` from the page and keep image dimensions in `app/data/imageDimensions.ts` accurate.
 4. Use `NuxtLink` with `useLocalePath()` for internal destinations, including home-page anchors.
    Preserve the current route when switching language with `useSwitchLocalePath()`.
@@ -174,6 +178,7 @@ Fonts are self-hosted with Fontsource and swap; do not add a duplicate Google Fo
   Use `data-tooltip` on controls that benefit from supplemental hover and keyboard-focus text; keep the action understandable on touch without the tooltip.
 - Sass tokens are injected by `nuxt.config.ts`; use them without repeating the variables import in every component.
   Prefer the existing color, typography and breakpoint variables.
+- Follow [SCSS conventions](.agents/docs/scss-conventions.md) for BEM naming, grouping, nesting, specificity and incremental cleanup.
 - Follow `.editorconfig`, `.prettierrc` and `eslint.config.mjs`: UTF-8, two-space indentation, LF for new files, single quotes and no semicolons in TypeScript.
   Format only relevant files.
 
@@ -262,27 +267,38 @@ Use warm paper, plum and small lilac spirit accents; green is at most a supporti
 Carrd used Kaushan Script for Keola's name.
 Keep that signature sparingly, Zen Maru Gothic for warm headings/Japanese, and Plus Jakarta Sans for compact body/UI text.
 
-| Reference             | Source                                                                               | Use for                                    |
-| --------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------ |
-| Brand evidence        | [.agents/docs/](.agents/docs/)                                                       | Confirmed facts vs proposed visual choices |
-| Visual direction      | [.agents/skills/keola-design/SKILL.md](.agents/skills/keola-design/SKILL.md)         | Palette, typography, art hierarchy         |
-| Responsive layout     | [.agents/skills/keola-layout/SKILL.md](.agents/skills/keola-layout/SKILL.md)         | Mobile and desktop composition             |
-| UI components         | [.agents/skills/keola-components/SKILL.md](.agents/skills/keola-components/SKILL.md) | Controls, galleries and footer             |
-| Copy and localization | [.agents/skills/keola-content/SKILL.md](.agents/skills/keola-content/SKILL.md)       | French-first voice and translated text     |
-| Visual QA             | [.agents/skills/keola-review/SKILL.md](.agents/skills/keola-review/SKILL.md)         | Brand, accessibility and responsive checks |
-| Accessibility         | [.agents/docs/accessibility.md](.agents/docs/accessibility.md)                       | Accessibility ownership and release audit  |
+## Reference Documentation
 
-## Technical Skills
+Read the relevant guide on demand for detailed conventions, evidence and maintenance context.
+The [.agents index](.agents/README.md) explains evidence levels and lists the shared resources.
 
-Use the matching skill for implementation details;
-the design and content skills above remain responsible for visual direction and editorial voice.
+| Guide                     | File                                                      | Read for                                                  |
+| ------------------------- | --------------------------------------------------------- | --------------------------------------------------------- |
+| Brand context             | [brand-context.md](.agents/docs/brand-context.md)         | Identity, audience, themes and brand vocabulary           |
+| Content direction         | [content-direction.md](.agents/docs/content-direction.md) | Voice, content hierarchy and editorial guidance           |
+| Design system             | [design-system.md](.agents/docs/design-system.md)         | Visual direction, style ownership and proposed tokens     |
+| SCSS conventions          | [scss-conventions.md](.agents/docs/scss-conventions.md)   | BEM naming, selectors, tokens and incremental cleanup     |
+| UX principles             | [ux-principles.md](.agents/docs/ux-principles.md)         | Layout, navigation, accessibility and interaction         |
+| Accessibility maintenance | [accessibility.md](.agents/docs/accessibility.md)         | Focus, motion, audit coverage and release checks          |
+| SEO maintenance           | [SEO.md](.agents/docs/SEO.md)                             | Metadata ownership, origins, indexing and image discovery |
 
-| Skill             | Source                                                                                 | Use for                                             |
-| ----------------- | -------------------------------------------------------------------------------------- | --------------------------------------------------- |
-| i18n              | [.agents/skills/i18n/SKILL.md](.agents/skills/i18n/SKILL.md)                           | Translation parity, reactive copy and locale routes |
-| Nuxt/Vue patterns | [.agents/skills/nuxt-vue-patterns/SKILL.md](.agents/skills/nuxt-vue-patterns/SKILL.md) | Pages, components, SSR and client integrations      |
-| SEO               | [.agents/skills/seo/SKILL.md](.agents/skills/seo/SKILL.md)                             | Localized metadata, social previews and indexing    |
-| Accessibility     | [.agents/skills/accessibility/SKILL.md](.agents/skills/accessibility/SKILL.md)         | Semantics, focus, motion and accessible interaction |
+## Available Skills
+
+Canonical skills live in `.agents/skills/<name>/SKILL.md`.
+Use the skill relevant to the task and read its linked references when needed.
+Design and content skills guide visual direction and editorial voice; technical skills guide implementation.
+
+| Skill                | File                                                           | Use for                                             |
+| -------------------- | -------------------------------------------------------------- | --------------------------------------------------- |
+| Visual direction     | [keola-design](.agents/skills/keola-design/SKILL.md)           | Palette, typography and artwork hierarchy           |
+| Responsive layout    | [keola-layout](.agents/skills/keola-layout/SKILL.md)           | Mobile and desktop composition and navigation       |
+| UI components        | [keola-components](.agents/skills/keola-components/SKILL.md)   | Controls, tooltips, galleries and footer            |
+| Copy and content     | [keola-content](.agents/skills/keola-content/SKILL.md)         | French-first voice and translated copy              |
+| Visual QA            | [keola-review](.agents/skills/keola-review/SKILL.md)           | Brand, mobile usability and accessibility review    |
+| Accessibility        | [accessibility](.agents/skills/accessibility/SKILL.md)         | Semantics, focus, motion and accessible interaction |
+| Internationalization | [i18n](.agents/skills/i18n/SKILL.md)                           | Translation parity, reactive copy and locale routes |
+| Nuxt and Vue         | [nuxt-vue-patterns](.agents/skills/nuxt-vue-patterns/SKILL.md) | Pages, components, SSR and client integrations      |
+| SEO                  | [seo](.agents/skills/seo/SKILL.md)                             | Metadata, social previews and indexing              |
 
 ## Tool Integration And Scoped Instructions
 
@@ -331,6 +347,8 @@ Production and local production builds use the production origin and allow index
 Inspect resolved metadata, robots and sitemaps in each environment.
 Use `/robots.txt?mockProductionEnv` to inspect production-style rules locally; blocked development output does not mean production policies were removed.
 Check Unhead metadata warnings as well as hydration and translation errors in the development browser console.
+For route or image-delivery changes, use `yarn generate` as an additional static-delivery check and inspect generated localized HTML and actual original-image requests.
+Check JSON-LD topics, localized WebSite descriptions and author/publisher references after hydration and client navigation, along with excluded-page/error recovery and restored robots policies.
 
 Report what changed, checks actually run and any remaining limitations.
 Do not claim browser, locale or build validation that was not performed.

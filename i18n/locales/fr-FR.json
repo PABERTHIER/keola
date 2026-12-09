@@ -95,14 +95,14 @@
     "about_eyebrow": "Le principe",
     "about_title": "C'est quoi, les VTAFR ?",
     "about_art_alt": "Keola, assise et surprise, tient un petit esprit violet dans ses bras.",
-    "about_text": "Les VTAFR mettent à l’honneur les VTubers francophones, quelle que soit la taille de leur communauté. Le public propose ses coups de cœur, choisit parmi les finalistes, puis découvre les gagnants pendant une cérémonie en direct.",
-    "organizers": "KatChanVT a créé l’événement et le présente avec Daruma Nico. Une équipe de bénévoles les aide à faire vivre la cérémonie.",
-    "eligibility": "Pour être nommé, un VTuber doit avoir le français pour langue principale et avoir été actif pendant l’année concernée, avec au moins un live ou une vidéo. Aucun nombre minimum d’abonnés n’est demandé.",
+    "about_text": "Les VTAFR mettent à l'honneur les VTubers francophones, quelle que soit la taille de leur communauté. Le public propose ses coups de cœur, choisit parmi les finalistes, puis découvre les gagnants pendant une cérémonie en direct.",
+    "organizers": "KatChanVT a créé l'événement et le présente avec Daruma Nico. Une équipe de bénévoles les aide à faire vivre la cérémonie.",
+    "eligibility": "Pour être nommé, un VTuber doit avoir le français pour langue principale et avoir été actif pendant l'année concernée, avec au moins un live ou une vidéo. Aucun nombre minimum d'abonnés n'est demandé.",
     "rules_link": "Découvrir les VTAFR et leurs règles",
     "guide_eyebrow": "Ton parcours",
     "guide_title": "Comment participer en 2026 ?",
     "guide_intro_1": "Tu veux soutenir tes VTubers préférés ? Voici comment se déroule une édition des VTAFR.",
-    "guide_intro_2": "Pour 2026, attends l’annonce des dates et du formulaire avant de te lancer.",
+    "guide_intro_2": "Pour 2026, attends l'annonce des dates et du formulaire avant de te lancer.",
     "steps": {
       "1": {
         "title": "Va sur le site officiel",
@@ -110,7 +110,7 @@
       },
       "2": {
         "title": "Propose tes VTubers favoris",
-        "text": "Pendant les nominations, tu peux proposer jusqu’à trois VTubers par catégorie. Le formulaire officiel te guidera."
+        "text": "Pendant les nominations, tu peux proposer jusqu'à trois VTubers par catégorie. Le formulaire officiel te guidera."
       },
       "3": {
         "title": "Vote pour les finalistes",
@@ -125,17 +125,17 @@
     "history_title": "Les éditions précédentes",
     "history": {
       "2024": {
-        "title": "J’étais finaliste !",
+        "title": "J'étais finaliste !",
         "emote_alt": "Keola sourit avec une couronne et les mains près du visage.",
-        "text_1": "La cérémonie de l’édition 2024 s’est tenue le 4 janvier 2025.",
-        "text_2": "J’étais finaliste dans la catégorie Miss VTubeuse !",
-        "text_3": "MielCrapouille a remporté le prix VTuber de l’année."
+        "text_1": "La cérémonie de l'édition 2024 s'est tenue le 4 janvier 2025.",
+        "text_2": "J'étais finaliste dans la catégorie Miss VTubeuse !",
+        "text_3": "MielCrapouille a remporté le prix VTuber de l'année."
       },
       "2025": {
-        "title": "L’édition 2025",
+        "title": "L'édition 2025",
         "emote_alt": "Keola passe la tête sur le côté, le regard curieux.",
         "text_1": "La cérémonie a eu lieu le 14 décembre 2025, avec 16 catégories.",
-        "text_2": "MielCrapouille a remporté une nouvelle fois le prix VTuber de l’année.",
+        "text_2": "MielCrapouille a remporté une nouvelle fois le prix VTuber de l'année.",
         "text_3": "Tu peux revoir la soirée juste ici."
       }
     },
@@ -228,9 +228,9 @@
     },
     "artwork_lightbox": {
       "illustration_title": "Illustration numéro {number}",
-      "zoom_group": "Zoom de l’illustration",
-      "zoom_in": "Agrandir l’illustration",
-      "zoom_out": "Réduire l’illustration",
+      "zoom_group": "Zoom de l'illustration",
+      "zoom_in": "Agrandir l'illustration",
+      "zoom_out": "Réduire l'illustration",
       "zoom_reset": "Réinitialiser le zoom",
       "count": "{number} sur {total}",
       "close": "Fermer l'image",

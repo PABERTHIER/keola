@@ -5,6 +5,7 @@ applyTo: 'app/**/*.vue,app/styles/**/*.scss'
 
 # Styling And Design
 
+- Follow [SCSS conventions](../../.agents/docs/scss-conventions.md) for BEM naming, block grouping, selector nesting, specificity, tokens and incremental cleanup.
 - Treat the [mobile acceptance criteria](../../AGENTS.md#mobile-experience-acceptance-criteria) as required for UI completion.
   Compose for small touch screens first, then enhance for wider viewports; preserve core functionality in every locale.
 - Use `<style lang="scss" scoped>` for page and component rules.

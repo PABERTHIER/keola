@@ -1,5 +1,6 @@
 export default defineNuxtPlugin(nuxtApp => {
   const router = useRouter()
+
   let pendingPath: string | null = null
 
   function focusDestination(hash: string) {

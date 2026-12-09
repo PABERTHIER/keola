@@ -3,6 +3,7 @@ import 'lenis/dist/lenis.css'
 
 export default defineNuxtPlugin(nuxtApp => {
   const router = useRouter()
+
   const lenis = new Lenis({
     autoRaf: true,
     duration: 1.2,
@@ -14,6 +15,7 @@ export default defineNuxtPlugin(nuxtApp => {
   const removeNavigationGuard = router.beforeEach(() => {
     lenis.scrollTo(lenis.actualScroll, { immediate: true, force: true })
   })
+
   nuxtApp.vueApp.onUnmount(() => {
     removeNavigationGuard()
     lenis.destroy()

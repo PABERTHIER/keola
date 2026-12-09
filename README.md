@@ -108,7 +108,6 @@ The table covers direct `package.json` entries without tying this guide to their
 | `@nuxt/eslint`, `eslint`, `eslint-plugin-prettier`, `eslint-config-prettier`, `prettier`     | Lint and formatting tools                          |
 | `typescript`, `vue-tsc`, `@types/node`                                                       | Nuxt, Vue and Node type checking                   |
 | `sass`                                                                                       | SCSS compilation                                   |
-| `@nuxt/types`                                                                                | Explicit `tsconfig.json` type entry                |
 | `rolldown`                                                                                   | Required peer dependency of Nuxt's build toolchain |
 
 ## Project Map
@@ -146,6 +145,7 @@ Nuxt 4 SSR, Vue 3 Composition API, TypeScript **6**, Yarn 4, and scoped SCSS.
 The shared `Image` component renders native images, `@nuxtjs/i18n` serves three locales and generates canonical/alternate links through `app/app.vue`, and `@nuxtjs/seo` provides the sitemap and structured site metadata.
 Nuxt SEO v6's bundled AI Ready and Skew Protection modules are disabled in `nuxt.config.ts`; social previews use static WebP images.
 Fonts are bundled locally: Kaushan Script for Keola's signature, Zen Maru Gothic for headings/Japanese and Plus Jakarta Sans for compact UI copy.
+Their copyright and license notices are retained for [Kaushan Script](public/licenses/kaushan-script.txt), [Zen Maru Gothic](public/licenses/zen-maru-gothic.txt) and [Plus Jakarta Sans](public/licenses/plus-jakarta-sans.txt).
 Orange `#FF7B00` is the confirmed brand accent; warm paper and plum carry the visual direction, with lilac kept to small spirit accents.
 
 Read [AGENTS.md](AGENTS.md) for code conventions, the component and page workflow, and the map of Keola skills and Copilot instructions.
@@ -162,6 +162,8 @@ Use `/robots.txt?mockProductionEnv` to inspect production-style rules on the loc
 Production `robots.txt` retains `Content-Usage: train-ai=n` and has no AI Ready `Content-Signal` line.
 Unknown URLs have a localized custom error page with noindex metadata and links back to valid pages.
 
+For route or image-delivery changes, use `yarn generate` as an additional static-delivery check and inspect generated pages and actual original-image requests.
+
 Select the Nuxt preset, install with `yarn install --immutable` and build with `yarn build`.
 Leave the Output Directory override disabled; Nuxt/Nitro prepares the Vercel deployment output.
 Use Node.js 24 and the Yarn version pinned in `package.json`.
@@ -176,6 +178,8 @@ After deployment, confirm image requests such as `/images/logo.webp` return HTTP
 Social logos live in `app/assets/svg/` and use the `keo-icon:` collection configured in `nuxt.config.ts`.
 Custom collections are explicitly included in the client bundle, so dynamic names from `app/data/site.ts` need no runtime icon request.
 Interface icons continue to use `lucide:`.
+Their names are explicitly bundled through `icon.clientBundle.icons` in `nuxt.config.ts`.
+Keep that list synchronized when adding or removing icons, including conditional menu, theme, carousel and error-page icons.
 These SVGs are build inputs, not public URLs.
 
 ```vue
