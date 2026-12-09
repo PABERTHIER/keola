@@ -16,7 +16,10 @@
       aria-controls="language-options"
       @click="toggleMenu">
       <span aria-hidden="true">{{ localeCode }}</span>
-      <Icon name="lucide:chevron-down" aria-hidden="true" />
+      <Icon
+        class="language-switcher__chevron"
+        name="lucide:chevron-down"
+        aria-hidden="true" />
     </button>
     <ul
       v-show="menuOpen"
@@ -201,6 +204,7 @@ function changeLocale(code: string) {
 
   &:has(> .language-switcher__trigger:focus-visible) {
     outline: $focus-width solid $orange;
+    outline-style: var(--focus-outline-style, solid);
     outline-offset: $focus-offset;
   }
 
@@ -233,16 +237,18 @@ function changeLocale(code: string) {
     }
   }
 
-  button {
-    cursor:
-      url('/images/cursors/Location.cur') 0 0,
-      pointer;
-  }
-
   &__trigger .iconify {
     position: static;
     width: 14px;
     height: 14px;
+  }
+
+  &__chevron {
+    transition: transform $transition-ui;
+  }
+
+  &__trigger[aria-expanded='true'] &__chevron {
+    transform: rotate(180deg);
   }
 
   &__menu {
@@ -250,7 +256,7 @@ function changeLocale(code: string) {
     z-index: 1;
     top: calc(100% + $space-5);
     right: 0;
-    min-width: max(100%, 9rem);
+    min-width: max(100%, 8rem);
     margin: 0;
     padding: $space-6;
     list-style: none;
@@ -306,7 +312,12 @@ function changeLocale(code: string) {
     }
 
     &__menu {
-      min-width: max(100%, 4.5rem);
+      min-width: max(100%, 3.5rem);
+      right: -1px;
+    }
+
+    &__option {
+      justify-content: center;
     }
 
     &__name {

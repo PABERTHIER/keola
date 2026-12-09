@@ -18,6 +18,12 @@ select,
     pointer;
 }
 
+.language-switcher button {
+  cursor:
+    url('/images/cursors/Location.cur') 0 0,
+    pointer;
+}
+
 input:not([type='button']):not([type='submit']):not([type='reset']):not(
     [type='checkbox']
   ):not([type='radio']):not([type='range']),

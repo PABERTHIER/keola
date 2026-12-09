@@ -162,6 +162,8 @@ Use `/robots.txt?mockProductionEnv` to inspect production-style rules on the loc
 Production `robots.txt` retains `Content-Usage: train-ai=n` and has no AI Ready `Content-Signal` line.
 Unknown URLs have a localized custom error page with noindex metadata and links back to valid pages.
 
+For route or image-delivery changes, use `yarn generate` as an additional static-delivery check and inspect generated pages and actual original-image requests.
+
 Select the Nuxt preset, install with `yarn install --immutable` and build with `yarn build`.
 Leave the Output Directory override disabled; Nuxt/Nitro prepares the Vercel deployment output.
 Use Node.js 24 and the Yarn version pinned in `package.json`.
@@ -176,6 +178,8 @@ After deployment, confirm image requests such as `/images/logo.webp` return HTTP
 Social logos live in `app/assets/svg/` and use the `keo-icon:` collection configured in `nuxt.config.ts`.
 Custom collections are explicitly included in the client bundle, so dynamic names from `app/data/site.ts` need no runtime icon request.
 Interface icons continue to use `lucide:`.
+Their names are explicitly bundled through `icon.clientBundle.icons` in `nuxt.config.ts`.
+Keep that list synchronized when adding or removing icons, including conditional menu, theme, carousel and error-page icons.
 These SVGs are build inputs, not public URLs.
 
 ```vue

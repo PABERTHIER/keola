@@ -69,6 +69,7 @@
   @include dark-colors;
 }
 
+// Also respect the OS preference before scripting and when JS is disabled
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) {
     @include dark-colors;
@@ -136,6 +137,18 @@ h3 {
 :focus-visible {
   outline: $focus-width solid var(--focus-color, #{$plum});
   outline-offset: $focus-offset;
+}
+
+// WebKit can indicate focus on native dialog entry after a tap, then carry it into subsequent scripted focus
+// Keep focus itself and editable-field feedback
+// https://bugs.webkit.org/show_bug.cgi?id=247416
+html[data-pointer-input] {
+  --focus-outline-style: none;
+
+  :focus-visible:not(:read-write) {
+    // One shared override also covers component-owned outline styles
+    outline: none !important;
+  }
 }
 
 ::selection {

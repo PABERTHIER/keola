@@ -1,5 +1,7 @@
 import { pageSeo, robotsContent } from './app/data/seo'
-import { externalLinks, siteName } from './app/data/site'
+import type { PageSeoDefinition } from './app/types/seo'
+import { personIdentity, siteName } from './app/data/site'
+import { routeRules } from './config/routeRules'
 
 // Production sets NUXT_SITE_URL to https://keola.tv; keep the Vercel URL as a fallback
 const prodUrl = (
@@ -20,17 +22,22 @@ const indexable =
   (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production')
 
 export default defineNuxtConfig({
-  routeRules: {
-    // Nuxt discovers page routes for sitemaps; these rules also set HTTP noindex
-    '/fr/nyuh': { robots: robotsContent.blocked, sitemap: false },
-    '/en/nyuh': { robots: robotsContent.blocked, sitemap: false },
-    '/ja/nyuh': { robots: robotsContent.blocked, sitemap: false },
-  },
+  routeRules,
   app: {
     head: {
       link: [
-        { rel: 'icon', type: 'image/png', href: '/favicon.png' }, // TODO: Replace with /favicon.ico
-        { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        // TODO: Replace with /favicon.ico
+        {
+          rel: 'icon',
+          type: 'image/png',
+          sizes: '64x64',
+          href: '/favicon.png',
+        },
+        {
+          rel: 'apple-touch-icon',
+          sizes: '228x228',
+          href: '/apple-touch-icon.png',
+        },
       ],
       title: siteName,
       meta: [
@@ -39,6 +46,8 @@ export default defineNuxtConfig({
           content: 'width=device-width, initial-scale=1, viewport-fit=cover',
         },
         { name: 'application-name', content: siteName },
+        { name: 'author', content: siteName },
+        { name: 'creator', content: siteName },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },
         { name: 'mobile-web-app-capable', content: 'yes' },
         { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
@@ -88,6 +97,36 @@ export default defineNuxtConfig({
   },
   icon: {
     clientBundle: {
+      // Include conditional and error-page icons without a runtime API request
+      icons: [
+        'lucide:arrow-down',
+        'lucide:arrow-down-right',
+        'lucide:arrow-left',
+        'lucide:arrow-right',
+        'lucide:arrow-up',
+        'lucide:arrow-up-right',
+        'lucide:calendar-days',
+        'lucide:chevron-down',
+        'lucide:chevron-left',
+        'lucide:chevron-right',
+        'lucide:download',
+        'lucide:expand',
+        'lucide:gamepad-2',
+        'lucide:heart-handshake',
+        'lucide:image-off',
+        'lucide:languages',
+        'lucide:mail',
+        'lucide:menu',
+        'lucide:messages-square',
+        'lucide:minus',
+        'lucide:moon',
+        'lucide:pause',
+        'lucide:play',
+        'lucide:plus',
+        'lucide:scan',
+        'lucide:sun',
+        'lucide:x',
+      ],
       includeCustomCollections: true,
     },
     customCollections: [
@@ -165,30 +204,22 @@ export default defineNuxtConfig({
     excludeAppSources: ['nuxt:pages'],
     // Runtime SSR pages aren't crawled for images by the sitemap module
     // i18n expands each record into FR/EN/JA with reciprocal alternates
-    urls: Object.values(pageSeo).map(page => ({
-      loc: page.path,
-      _i18nTransform: true,
-      images: page.images.map(loc => ({ loc })),
-    })),
+    urls: Object.values(pageSeo)
+      .filter((page: PageSeoDefinition) => page.indexable !== false)
+      .map(page => ({
+        loc: page.path,
+        _i18nTransform: true,
+        images: page.images.map(loc => ({ loc })),
+      })),
   },
   schemaOrg: {
     reactive: true,
     identity: {
       type: 'Person',
-      name: siteName,
-      jobTitle: 'VTuber',
-      worksFor: 'Keola',
+      ...personIdentity,
       url: siteUrl,
-      logo: `${siteUrl}/images/logo.webp`, // TODO: Need a svg logo
-      image: `${siteUrl}/images/models/Keola_v3_portrait.webp`,
-      sameAs: [
-        externalLinks.twitch,
-        externalLinks.youtube,
-        externalLinks.bluesky,
-        externalLinks.instagram,
-        externalLinks.tiktok,
-        externalLinks.x,
-      ],
+      logo: `${siteUrl}${personIdentity.logo}`,
+      image: `${siteUrl}${personIdentity.image}`,
     },
   },
   unhead: {
