@@ -1,0 +1,36 @@
+# Keep generated and local exclusions explicit for editor integrations
+# The Prettier CLI also reads .gitignore when run from the project root
+
+# Nuxt dev/build output and caches
+.nuxt/
+.output/
+.nitro/
+.data/
+.cache/
+dist/
+.vercel/
+
+# Dependencies and package-manager files
+node_modules/
+.yarn/
+yarn.lock
+
+# Test reports
+.vitest/
+coverage/
+playwright-report/
+test-results/
+
+# Logs
+logs/
+*.log
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Local editor and OS files
+.DS_Store
+.fleet/
+.idea/
